@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeRoute — Rutas seguras para Chiapas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #0a0e14;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, #0d1b2a 0%, #1b2838 50%, #0a0e14 100%);
+            padding: 100px 0 80px;
+            text-align: center;
+            border-bottom: 1px solid #1e3a5f;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 107, 53, 0.15);
+            color: #ff6b35;
+            border: 1px solid #ff6b35;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: #ff6b35;
+        }
+
+        .hero .hero-counter {
+            font-size: 4rem;
+            font-weight: 900;
+            color: #e63946;
+            display: block;
+            margin: 8px 0;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -2px;
+        }
+
+        .hero .hero-subtitle {
+            font-size: 1.1rem;
+            color: #a0aec0;
+            max-width: 600px;
+            margin: 20px auto 32px;
+        }
+
+        .hero .hero-data-source {
+            font-size: 0.8rem;
+            color: #5a6e85;
+            margin-top: 8px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: #ff6b35;
+            color: #0a0e14;
+        }
+
+        .btn-primary:hover {
+            background: #e85d2a;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #ff6b35;
+            border: 2px solid #ff6b35;
+            margin-left: 12px;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 107, 53, 0.08);
+        }
+
+        /* SECCIONES */
+        section {
+            padding: 80px 0;
+        }
+
+        section:nth-child(even) {
+            background: #0d1117;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            color: #8b9db5;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 48px;
+            font-size: 1.05rem;
+        }
+
+        /* PROBLEMA */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+
+        @media (max-width: 768px) {
+            .problem-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .problem-card {
+            background: #141b22;
+            border: 1px solid #1e2d3d;
+            border-radius: 12px;
+            padding: 32px;
+        }
+
+        .problem-card h3 {
+            color: #ff6b35;
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+        }
+
+        .problem-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .problem-card ul li {
+            padding: 8px 0;
+            color: #c0ccd8;
+            border-bottom: 1px solid #1a2430;
+        }
+
+        .problem-card ul li:last-child {
+            border-bottom: none;
+        }
+
+        .problem-card ul li::before {
+            content: "⚠️ ";
+        }
+
+        /* SOLUCIÓN */
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .solution-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .solution-card {
+            background: #141b22;
+            border: 1px solid #1e2d3d;
+            border-radius: 12px;
+            padding: 28px;
+            text-align: center;
+            transition: border-color 0.2s;
+        }
+
+        .solution-card:hover {
+            border-color: #ff6b35;
+        }
+
+        .solution-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .solution-card h3 {
+            color: #ffffff;
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+        }
+
+        .solution-card p {
+            color: #8b9db5;
+            font-size: 0.92rem;
+        }
+
+        /* COMPARATIVA */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #141b22;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 14px 20px;
+            text-align: left;
+            border-bottom: 1px solid #1e2d3d;
+        }
+
+        .comparison-table th {
+            background: #1a2430;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .comparison-table td {
+            color: #c0ccd8;
+            font-size: 0.95rem;
+        }
+
+        .comparison-table .highlight-col {
+            background: rgba(255, 107, 53, 0.08);
+        }
+
+        .check {
+            color: #4ade80;
+            font-weight: 700;
+        }
+
+        .cross {
+            color: #64748b;
+        }
+
+        /* RESULTADOS */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .results-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .result-card {
+            background: #141b22;
+            border: 1px solid #1e2d3d;
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .result-card .number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            display: block;
+        }
+
+        .result-card .number.red {
+            color: #e63946;
+        }
+
+        .result-card .number.green {
+            color: #4ade80;
+        }
+
+        .result-card .number.orange {
+            color: #ff6b35;
+        }
+
+        .result-card .label {
+            color: #8b9db5;
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+
+        /* MODELO */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .pricing-card {
+            background: #141b22;
+            border: 1px solid #1e2d3d;
+            border-radius: 12px;
+            padding: 36px;
+            text-align: center;
+        }
+
+        .pricing-card.featured {
+            border-color: #ff6b35;
+            position: relative;
+        }
+
+        .pricing-card .plan-name {
+            font-size: 1.1rem;
+            color: #8b9db5;
+            margin-bottom: 8px;
+        }
+
+        .pricing-card .plan-price {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #ffffff;
+        }
+
+        .pricing-card .plan-price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #8b9db5;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            padding: 24px 0;
+            text-align: left;
+        }
+
+        .pricing-card ul li {
+            padding: 8px 0;
+            color: #c0ccd8;
+            font-size: 0.92rem;
+        }
+
+        .pricing-card ul li::before {
+            content: "✅ ";
+        }
+
+        /* CONTACTO */
+        .contact-section {
+            text-align: center;
+        }
+
+        .contact-section .clients {
+            color: #ff6b35;
+            font-weight: 600;
+            margin: 24px 0;
+            font-size: 1.05rem;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 32px 0;
+            color: #5a6e85;
+            font-size: 0.85rem;
+            border-top: 1px solid #1e2d3d;
+        }
+
+        .smooth-counter {
+            transition: all 0.1s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <header class="hero">
+        <div class="container">
+            <span class="hero-badge">🚛 Chiapas, México</span>
+            <h1>Safe<span>Route</span></h1>
+            <p class="hero-subtitle">La primera plataforma de navegación que prioriza tu seguridad sobre la velocidad. Rutas calculadas con datos oficiales de accidentes e inundaciones.</p>
+            <span class="hero-counter" id="deathCounter">0</span>
+            <p style="color:#a0aec0; font-size:0.95rem;">muertes viales en los datos analizados de México</p>
+            <p class="hero-data-source">Fuente: SICT · INEGI · Atlas de Riesgo Hídrico Chiapas</p>
+            <div style="margin-top:28px;">
+                <a href="#resultados" class="btn btn-primary">Ver resultados reales</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- PROBLEMA -->
+    <section id="problema">
+        <div class="container">
+            <h2 class="section-title">El problema que nadie está resolviendo</h2>
+            <p class="section-subtitle">Google Maps y Waze optimizan tiempo. SafeRoute optimiza tu vida.</p>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <h3>🛣️ Para el conductor chiapaneco</h3>
+                    <ul>
+                        <li>Carreteras con alta siniestralidad sin señalización de riesgo.</li>
+                        <li>Inundaciones repentinas que vuelven intransitables tramos completos.</li>
+                        <li>Dependencia de WhatsApp y Facebook para saber qué ruta evitar.</li>
+                        <li>Sin cobertura celular en zonas serranas.</li>
+                    </ul>
+                </div>
+                <div class="problem-card">
+                    <h3>🚨 Para el personal de emergencia</h3>
+                    <ul>
+                        <li>Necesidad de llegar rápido pero también seguro.</li>
+                        <li>Rutas bloqueadas por inundaciones no detectadas por apps comerciales.</li>
+                        <li>Falta de herramienta que integre riesgo vial + riesgo hidrológico.</li>
+                        <li>Sin presupuesto para sistemas enterprise de navegación.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUCIÓN -->
+    <section id="solucion">
+        <div class="container">
+            <h2 class="section-title">SafeRoute: tres pilares, un ecosistema</h2>
+            <p class="section-subtitle">Si una funcionalidad falla, las otras te sostienen. SafeRoute nunca se reduce a un mapa.</p>
+            <div class="solution-grid">
+                <div class="solution-card">
+                    <div class="icon">🗺️</div>
+                    <h3>Planea con Inteligencia</h3>
+                    <p>Comparador de rutas con semáforo de seguridad vial e hidrológica. Recomendación del horario más seguro basado en datos históricos.</p>
+                </div>
+                <div class="solution-card">
+                    <div class="icon">🧭</div>
+                    <h3>Conduce Protegido</h3>
+                    <p>Navegación paso a paso con indicación visual de riesgo por tramo. Modo offline para zonas sin cobertura celular.</p>
+                </div>
+                <div class="solution-card">
+                    <div class="icon">📡</div>
+                    <h3>Reporta y Mejora</h3>
+                    <p>Reporta incidentes en tiempo real. Tus alertas nutren a la comunidad. Datos sincronizados al restaurarse la conexión.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPARATIVA -->
+    <section id="comparativa">
+        <div class="container">
+            <h2 class="section-title">¿Por qué SafeRoute?</h2>
+            <p class="section-subtitle">Nadie más integra todas las capas de seguridad vial en una sola plataforma.</p>
+            <div style="overflow-x: auto;">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Funcionalidad</th>
+                            <th>Google Maps</th>
+                            <th>Waze</th>
+                            <th class="highlight-col">SafeRoute</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Rutas por tiempo/distancia</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="check highlight-col">✓</td>
+                        </tr>
+                        <tr>
+                            <td>Alertas de tráfico</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="check highlight-col">✓</td>
+                        </tr>
+                        <tr>
+                            <td>Rutas optimizadas por seguridad vial</td>
+                            <td class="cross">✗</td>
+                            <td class="cross">✗</td>
+                            <td class="check highlight-col">✓</td>
+                        </tr>
+                        <tr>
+                            <td>Integra riesgo de inundaciones</td>
+                            <td class="cross">✗</td>
+                            <td class="cross">✗</td>
+                            <td class="check highlight-col">✓</td>
+                        </tr>
+                        <tr>
+                            <td>Modo offline</td>
+                            <td class="check">✓</td>
+                            <td class="cross">✗</td>
+                            <td class="check highlight-col">✓</td>
+                        </tr>
+                        <tr>
+                            <td>Reportes comunitarios de incidentes</td>
+                            <td class="cross">✗</td>
+                            <td class="check">✓</td>
+                            <td class="check highlight-col">✓</td>
+                        </tr>
+                        <tr>
+                            <td>Datos oficiales respaldando cada ruta</td>
+                            <td class="cross">✗</td>
+                            <td class="cross">✗</td>
+                            <td class="check highlight-col">✓</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESULTADOS -->
+    <section id="resultados">
+        <div class="container">
+            <h2 class="section-title">Resultados reales. No promesas.</h2>
+            <p class="section-subtitle">Pipeline de datos corriendo sobre 10,608 registros de Chiapas.</p>
+            <div class="results-grid">
+                <div class="result-card">
+                    <span class="number orange">10,608</span>
+                    <span class="label">Registros oficiales procesados en Chiapas</span>
+                </div>
+                <div class="result-card">
+                    <span class="number red">143</span>
+                    <span class="label">Zonas de riesgo vial identificadas (DBSCAN)</span>
+                </div>
+                <div class="result-card">
+                    <span class="number orange">7,000</span>
+                    <span class="label">Zonas de inundación integradas al modelo</span>
+                </div>
+                <div class="result-card">
+                    <span class="number green">99.4%</span>
+                    <span class="label">Reducción de riesgo en ruta demostrada</span>
+                </div>
+            </div>
+            <p style="text-align:center; margin-top:32px; color:#8b9db5; font-size:0.9rem;">
+                Demostración real: Cluster 8 → Cluster 98. La ruta segura evita 103 zonas de inundación añadiendo solo 100 metros.
+            </p>
+        </div>
+    </section>
+
+    
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Clientes reales. Problemas reales.</h2>
+            <p class="section-subtitle">SafeRoute no es un ejercicio académico. Ya tiene usuarios esperando probarlo.</p>
+            <p class="clients">🚕 Taxista — Tuxtla Gutiérrez, rutas Suchiapa y Berriozábal</p>
+            <p class="clients">🛡️ Oficial de Protección Civil — Respuesta a emergencias en múltiples municipios</p>
+            <p style="color:#8b9db5; margin-top:24px;">
+                ¿Tienes una flota en Chiapas? ¿Quieres probar SafeRoute?<br>
+                <strong>Contáctanos:</strong> 233421@ids.upchiapas.edu.mx
+            </p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>SafeRoute · Proyecto universitario 2026 · Chiapas, México</p>
+            <p style="margin-top:4px;">Datos: SICT · INEGI · Atlas de Riesgo Hídrico Chiapas</p>
+        </div>
+    </footer>
+
+    <script>
+        // Contador animado de muertes
+        function animateCounter(element, target, duration) {
+            const start = 0;
+            const startTime = performance.now();
+
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const current = Math.floor(progress * target);
+                element.textContent = current.toLocaleString('es-MX');
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                } else {
+                    element.textContent = target.toLocaleString('es-MX');
+                }
+            }
+            requestAnimationFrame(update);
+        }
+
+        const counter = document.getElementById('deathCounter');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && counter.textContent === '0') {
+                    animateCounter(counter, 1637734, 2000);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        observer.observe(counter);
+    </script>
+</body>
+</html>
